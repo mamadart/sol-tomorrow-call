@@ -8,8 +8,12 @@ import os
 import re
 import sys
 
-ENTRY = "entry.txt"
-OUTPUT = "/output/entry.txt"
+# The grader runs `python3 -P -s /bot/main.py` with working directory `/`,
+# never /bot, so a bare relative "entry.txt" does not exist there. Resolve
+# every path from this file's own location instead.
+HERE = os.path.dirname(os.path.abspath(__file__))
+ENTRY = os.path.join(HERE, "entry.txt")
+OUTPUT = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.txt")
 LEVEL = re.compile(r"\$\d+(?:\.\d+)?")
 
 
